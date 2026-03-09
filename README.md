@@ -43,45 +43,45 @@ This project implements a **custom HTTP web server** in Java (Apache) with **Inv
 
 ### 1. Functional HTTP Server
 
-The server starts and listens on port 8080:
+The server starts and listens on port 8080:  
 
 ![Running MicroSpringBoot](assets/1-RunningNewMicroSpringBoot.png)
 
 ### 2. Index Page with Available Endpoints
 
-The server serves a static HTML page listing all endpoints:
+The server serves a static HTML page listing all endpoints:  
 
 ![Index Page](assets/2-IndexWithAllTheEndpoints.png)
 
 ### 3. Endpoints with Annotations
 
-#### Main Endpoint "/"
+#### Main Endpoint "/"  
 ![Greetings Endpoint](assets/3-FirstEndpointGreetings.png)
 
 #### Endpoint "/pi"
-Returns the value of PI using reflection:
-![PI Endpoint](assets/4-PIEndpoint.png)
+Returns the value of PI using reflection:  
+![PI Endpoint](assets/4-PIEndpoint.png) 
 
 #### Endpoint "/euler"
-Returns Euler's number:
+Returns Euler's number:  
 ![Euler Endpoint](assets/5-EulerEndpoint.png)
 
 #### Endpoint "/hello"
-Simple greeting without parameters:
+Simple greeting without parameters:  
 ![Hello Endpoint](assets/6-HelloEndpoint.png)
 
 ### 4. @RequestParam Support
 
-Greeting with default value
+Greeting with default value  
 ![Greeting Default](assets/7-GreetingDefaultEndpoint.png)
 
 #### Greeting with custom parameter
-The framework automatically injects the `name` parameter:
+The framework automatically injects the `name` parameter:  
 ![Greeting with Parameter](assets/8-GreetingWithParameterEndpoint.png)
 
 ### 5. Automatic Controller Scanning
 
-The framework automatically finds and registers new controllers:
+The framework automatically finds and registers new controllers:  
 ![New Controller Test](assets/9-NewControllerTest.png)
 
 ---
