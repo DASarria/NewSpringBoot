@@ -6,6 +6,10 @@ import java.lang.reflect.Parameter;
 import java.util.HashMap;
 import java.util.Map;
 
+import edu.co.escuelaing.arep.annotations.GetMapping;
+import edu.co.escuelaing.arep.annotations.RequestParam;
+import edu.co.escuelaing.arep.annotations.RestController;
+
 
 public class MicroSpringBoot {
     static Map<String, Method> controllerMethods = new HashMap<>();
@@ -23,8 +27,6 @@ public class MicroSpringBoot {
         }
         
         String path = args[1];
-        
-        // Adding parameters from the path to queryParams Hashmap
         Map<String, String> queryParams = new HashMap<>();
         for(int i = 2; i < args.length; i++){
             String[] keyValue = args[i].split("=");
@@ -41,8 +43,6 @@ public class MicroSpringBoot {
             System.out.println("No method found for path: " + path);
             return;
         }
-        
-        // Building arguments for the method
         Parameter[] parameters = m.getParameters();
         Object[] methodArgs = new Object[parameters.length];
         
@@ -52,16 +52,12 @@ public class MicroSpringBoot {
                 RequestParam reqParam = param.getAnnotation(RequestParam.class);
                 String paramName = reqParam.value();
                 String defaultValue = reqParam.defaultValue();
-                
-                // Get value from query params or use default
+
                 String value = queryParams.getOrDefault(paramName, defaultValue);
                 methodArgs[i] = value;
-                
                 System.out.println("Parameter: " + paramName + " = " + value);
             }
         }
-        
-        // Invocar el método con los argumentos
         System.out.println("Result: " + m.invoke(null, methodArgs));
     }
 }

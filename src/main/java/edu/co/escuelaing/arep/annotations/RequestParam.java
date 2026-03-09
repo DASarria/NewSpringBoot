@@ -1,4 +1,4 @@
-package edu.co.escuelaing.arep;
+package edu.co.escuelaing.arep.annotations;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;

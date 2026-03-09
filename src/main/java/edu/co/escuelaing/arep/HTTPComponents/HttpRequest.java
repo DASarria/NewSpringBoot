@@ -1,4 +1,4 @@
-package edu.co.escuelaing.arep;
+package edu.co.escuelaing.arep.HTTPComponents;
 
 import java.util.Map;
 

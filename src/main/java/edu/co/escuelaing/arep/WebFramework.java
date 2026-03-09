@@ -3,22 +3,12 @@ package edu.co.escuelaing.arep;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
-import edu.co.escuelaing.arep.HttpServer;
+import edu.co.escuelaing.arep.HTTPComponents.HttpServer;
 
 public class WebFramework {
     public static void main(String[] args) throws IOException, URISyntaxException {
+        ComponentScanner.scanAndRegister();
         HttpServer.staticfiles("/webroot");
-        HttpServer.get("/App/pi", (req, res) -> "PI= " + Math.PI);
-        HttpServer.get("/App/euler", (req, res) -> euler());
-        HttpServer.get("/App/hello", (req, res) -> {
-            String name = req.getValues("name");
-            if (name.isEmpty()) {
-                return "Hello World!";
-            } else {
-                return "Hello " + name;
-            }
-        });
-
         HttpServer.main(args);
     }
 
