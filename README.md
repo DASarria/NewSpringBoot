@@ -91,7 +91,7 @@ The framework automatically finds and registers new controllers:
 ### Prerequisites
 
 - **Java 17** or higher
-- **Maven 3.6+**
+- **Maven 3+**
 - **Git**
 
 ### Step 1: Clone the Repository
